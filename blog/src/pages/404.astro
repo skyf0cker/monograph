@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404" activeNav="none" layoutGap="article">
+  <section class="flex w-full flex-col gap-[20px] py-[24px]">
+    <div
+      class="inline-flex w-fit items-center gap-[6px] rounded-[3px] px-[8px] py-[2px]"
+      style="background-color: var(--pill-bg); font-family: var(--font-mono);"
+    >
+      <span
+        class="inline-block h-[6px] w-[6px] rounded-full"
+        style="background-color: var(--accent);"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="text-[12px] font-medium leading-[18px] tracking-[0.04em]"
+        style="color: var(--accent-text);"
+      >
+        ERR. 404
+      </span>
+    </div>
+
+    <h1
+      class="m-0 text-[28px] font-bold leading-[40px] tracking-[-0.015em]"
+      style="color: var(--heading); font-family: var(--font-serif);"
+    >
+      此页已不在目录之中
+    </h1>
+
+    <p
+      class="m-0 text-[15px] leading-[26px]"
+      style="color: var(--secondary); font-family: var(--font-sans);"
+    >
+      你访问的地址可能已被移走、更名，或尚未公开。
+    </p>
+
+    <div class="pt-[8px]">
+      <a
+        href="/"
+        class="text-[14px] leading-[22px] no-underline"
+        style="color: var(--heading); font-family: var(--font-mono); text-decoration: underline 2px var(--accent); text-underline-offset: 5px;"
+      >
+        ← 返回目录 INDEX
+      </a>
+    </div>
+  </section>
+</BaseLayout>

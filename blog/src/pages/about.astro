@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../site.config';
+---
+
+<BaseLayout
+  title="About"
+  description={`关于 ${siteConfig.title} —— 写作、排版与工具。`}
+  activeNav="about"
+  layoutGap="article"
+>
+  <article class="flex w-full flex-col gap-[40px]">
+    <header
+      class="flex w-full flex-col gap-[14px] border-b pb-[24px]"
+      style="border-color: var(--border);"
+    >
+      <div
+        class="text-[12px] font-medium leading-[18px] tracking-[0.06em]"
+        style="color: var(--accent-text); font-family: var(--font-mono);"
+      >
+        COLOPHON / 关于
+      </div>
+      <h1
+        class="m-0 text-[28px] font-bold leading-[38px] tracking-[-0.015em] sm:text-[32px] sm:leading-[44px]"
+        style="color: var(--heading); font-family: var(--font-serif);"
+      >
+        关于 Monograph
+      </h1>
+      <p
+        class="m-0 text-[15px] leading-[26px]"
+        style="color: var(--secondary); font-family: var(--font-sans);"
+      >
+        一本安静的在线个人专论集：用来记录设计判断、技术笔记与慢速写作。
+      </p>
+    </header>
+
+    <div class="monograph-prose">
+      <p>
+        Monograph 取自「专论」之意。相比不断滚动的信息流，这里更像一座小而克制的印刷画册陈列室：单栏 640px 读物行宽、1px 细标尺、瑞士纸白与石墨炭灰，以及只在需要标记焦点时出现的一抹冰川蓝。
+      </p>
+
+      <h2>写作与发布工作流</h2>
+      <p>
+        所有文字在本地 Obsidian 中以纯文本 Markdown 书写，通过配套的 Monograph Publisher 插件，经由 GitHub Git Data API 单次原子提交推送至仓库，并由 Cloudflare Pages 自动构建为纯静态页面。没有数据库，没有追踪脚本，也尽量不引入十年后无法阅读的专有格式。
+      </p>
+
+      <h2>字体与色彩</h2>
+      <p>
+        中文正文采用思源宋体（Noto Serif SC）保持纸面阅读的呼吸感；导航与小节标题选用 Inter 与苹方建立清晰的层级；日期、编目编号与代码片段全部交由 JetBrains Mono 负责对齐。
+      </p>
+
+      <blockquote>
+        <p>秩序不是为了冰冷，而是为了让真正值得被阅读的内容，自己安静地浮现出来。</p>
+      </blockquote>
+    </div>
+  </article>
+</BaseLayout>

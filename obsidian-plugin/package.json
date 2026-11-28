@@ -1,0 +1,22 @@
+{
+  "name": "monograph-publisher",
+  "version": "0.1.0",
+  "description": "Publish Obsidian notes and local images to a Monograph Astro blog via GitHub Git Data API.",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.7.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.2",
+    "obsidian": "^1.8.7",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

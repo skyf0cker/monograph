@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout activeNav="index" layoutGap="index">
+  <section
+    class="mx-auto flex w-full max-w-[512px] flex-col gap-[10px] pt-[4px] pb-[8px]"
+    aria-label="文章目录"
+  >
+    {
+      posts.map((post) => (
+        <a
+          href={`/posts/${post.slug}`}
+          class="index-row flex w-full flex-col items-baseline gap-0.5 no-underline sm:flex-row sm:gap-[18px]"
+        >
+          <time
+            datetime={post.formattedDate}
+            class="w-[96px] shrink-0 text-[14px] leading-[28px]"
+            style="color: var(--muted); font-family: var(--font-mono);"
+          >
+            {post.formattedDate}
+          </time>
+          <span
+            class="index-row-title min-w-0 flex-1 text-[18px] leading-[28px]"
+            style="font-family: var(--font-serif);"
+          >
+            {post.entry.data.title}
+          </span>
+        </a>
+      ))
+    }
+  </section>
+</BaseLayout>

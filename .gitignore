@@ -4,3 +4,6 @@ dist/
 .DS_Store
 .env
 .env.*
+obsidian-plugin/main.js
+obsidian-plugin/dist/
+*.tsbuildinfo

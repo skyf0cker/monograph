@@ -1,0 +1,86 @@
+---
+import { siteConfig } from '../site.config';
+
+interface Props {
+  activeNav?: 'index' | 'about' | 'none';
+}
+
+const { activeNav = 'none' } = Astro.props;
+---
+
+<header
+  class="flex w-full items-center justify-between border-b pb-[20px]"
+  style="border-color: var(--border);"
+>
+  <a
+    href="/"
+    class="flex items-center gap-[10px] no-underline"
+    aria-label={siteConfig.title}
+  >
+    <span
+      class="inline-block h-[10px] w-[10px] shrink-0"
+      style="background-color: var(--accent);"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="text-[15px] font-semibold leading-[20px] tracking-[0.06em]"
+      style="color: var(--heading); font-family: var(--font-sans);"
+    >
+      {siteConfig.title}
+    </span>
+    <span
+      class="text-[12px] leading-[18px] tracking-[0.02em]"
+      style="color: var(--muted); font-family: var(--font-mono);"
+    >
+      / {siteConfig.subtitle}
+    </span>
+  </a>
+
+  <nav
+    class="flex items-center gap-[22px]"
+    aria-label="Primary navigation"
+    style="font-family: var(--font-sans);"
+  >
+    <a
+      href="/"
+      class:list={[
+        'text-[13px] leading-[18px] no-underline transition-colors',
+        activeNav === 'index'
+          ? 'border-b-2 pb-[2px] font-medium'
+          : 'font-normal hover:opacity-80',
+      ]}
+      style={
+        activeNav === 'index'
+          ? 'color: var(--heading); border-color: var(--accent);'
+          : 'color: var(--secondary);'
+      }
+      aria-current={activeNav === 'index' ? 'page' : undefined}
+    >
+      Index
+    </a>
+    <a
+      href="/about"
+      class:list={[
+        'text-[13px] leading-[18px] no-underline transition-colors',
+        activeNav === 'about'
+          ? 'border-b-2 pb-[2px] font-medium'
+          : 'font-normal hover:opacity-80',
+      ]}
+      style={
+        activeNav === 'about'
+          ? 'color: var(--heading); border-color: var(--accent);'
+          : 'color: var(--secondary);'
+      }
+      aria-current={activeNav === 'about' ? 'page' : undefined}
+    >
+      About
+    </a>
+    <a
+      href="/rss.xml"
+      class="text-[13px] font-normal leading-[18px] no-underline transition-colors hover:opacity-80"
+      style="color: var(--secondary);"
+    >
+      RSS
+    </a>
+  </nav>
+</header>

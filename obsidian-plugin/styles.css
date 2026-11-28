@@ -1,0 +1,26 @@
+.monograph-publish-modal .monograph-modal-subtitle {
+  margin-top: -6px;
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.monograph-publish-modal .monograph-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.monograph-publish-modal .monograph-slug-error {
+  color: var(--text-error);
+  font-size: 0.85em;
+  margin-top: -8px;
+  margin-bottom: 10px;
+}
+
+.monograph-settings-status {
+  margin-top: 8px;
+  font-size: 0.85em;
+  color: var(--text-muted);
+}

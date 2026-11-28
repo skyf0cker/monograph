@@ -1,0 +1,532 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* ==========================================================================
+   Monograph Design Tokens — Swiss Editorial Light & Graphite Dark
+   ========================================================================== */
+
+:root {
+  --bg: #F7F7F5;
+  --surface: #EFEFEB;
+  --figure-bg: #EAEAE4;
+  --border: #E2E2DC;
+  --divider: #CECEC5;
+  --heading: #141413;
+  --body: #272725;
+  --index-title: #222220;
+  --quote: #565650;
+  --secondary: #666660;
+  --muted: #8E8E87;
+  --code-header: #8E8E87;
+  --accent: #73BBDD;
+  --accent-text: #2E7DA3;
+  --pill-bg: rgba(115, 187, 221, 0.16);
+
+  --callout-tip: #4E8A6E;
+  --callout-warning: #B5812B;
+  --callout-danger: #B8524A;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1C1D1F;
+    --surface: #242629;
+    --figure-bg: #242629;
+    --border: #303237;
+    --divider: #454850;
+    --heading: #ECECE8;
+    --body: #D3D4CF;
+    --index-title: #D8D9D4;
+    --quote: #A6A8AF;
+    --secondary: #9A9CA3;
+    --muted: #80848D;
+    --code-header: #6E7178;
+    --accent: #73BBDD;
+    --accent-text: #73BBDD;
+    --pill-bg: rgba(115, 187, 221, 0.14);
+
+    --callout-tip: #6FB392;
+    --callout-warning: #D8A24A;
+    --callout-danger: #D8756C;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1C1D1F;
+  --surface: #242629;
+  --figure-bg: #242629;
+  --border: #303237;
+  --divider: #454850;
+  --heading: #ECECE8;
+  --body: #D3D4CF;
+  --index-title: #D8D9D4;
+  --quote: #A6A8AF;
+  --secondary: #9A9CA3;
+  --muted: #80848D;
+  --code-header: #6E7178;
+  --accent: #73BBDD;
+  --accent-text: #73BBDD;
+  --pill-bg: rgba(115, 187, 221, 0.14);
+
+  --callout-tip: #6FB392;
+  --callout-warning: #D8A24A;
+  --callout-danger: #D8756C;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base Document Styles
+   ========================================================================== */
+
+html {
+  background-color: var(--bg);
+  color: var(--body);
+  font-family: var(--font-serif);
+  text-autospace: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background-color: var(--pill-bg);
+  color: var(--heading);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Index Row Hover (Strict Paper Match)
+   ========================================================================== */
+
+.index-row-title {
+  color: var(--index-title);
+  transition: color 120ms ease;
+}
+
+.index-row:hover .index-row-title,
+.index-row:focus-visible .index-row-title {
+  color: var(--heading);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 5px;
+}
+
+/* ==========================================================================
+   Shiki Dual-Theme Syntax Highlighting
+   ========================================================================== */
+
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .astro-code,
+  :root:not([data-theme="light"]) .astro-code span {
+    color: var(--shiki-dark);
+  }
+}
+
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark);
+}
+
+/* ==========================================================================
+   Article Prose Typography (Strict Paper Match)
+   ========================================================================== */
+
+.monograph-prose {
+  counter-reset: section-h2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--body);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 32px;
+}
+
+.monograph-prose > * {
+  margin: 0;
+}
+
+.monograph-prose p {
+  color: var(--body);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 32px;
+}
+
+.monograph-prose strong {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+/* H2 with automatic glacial-blue monospace section counter (01, 02, ...) */
+.monograph-prose h2 {
+  counter-increment: section-h2;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 12px;
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 28px;
+}
+
+.monograph-prose h2::before {
+  content: counter(section-h2, decimal-leading-zero);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 20px;
+  flex-shrink: 0;
+}
+
+.monograph-prose h3 {
+  padding-top: 6px;
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 26px;
+}
+
+.monograph-prose h4 {
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 24px;
+}
+
+/* Editorial Links */
+.monograph-prose a {
+  color: var(--heading);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 4px;
+  transition: opacity 120ms ease;
+}
+
+.monograph-prose a:hover {
+  opacity: 0.8;
+}
+
+/* Blockquote (No italic, no quotes, surface bg + 3px glacial blue bar) */
+.monograph-prose blockquote {
+  background-color: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  padding: 14px 20px;
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.monograph-prose blockquote p {
+  margin: 0;
+  color: var(--quote);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 28px;
+  font-style: normal;
+}
+
+.monograph-prose blockquote p::before,
+.monograph-prose blockquote p::after {
+  content: none;
+}
+
+/* Lists */
+.monograph-prose ul,
+.monograph-prose ol {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monograph-prose ul {
+  list-style-type: disc;
+}
+
+.monograph-prose ol {
+  list-style-type: decimal;
+}
+
+.monograph-prose li::marker {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.monograph-prose li > p {
+  margin: 0;
+}
+
+/* Horizontal Rule */
+.monograph-prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+
+/* Inline Code */
+.monograph-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  color: var(--heading);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  word-break: break-word;
+}
+
+/* Fenced Code Block with Header */
+.monograph-prose .code-block {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.monograph-prose .code-block-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  color: var(--code-header);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.monograph-prose .code-block pre {
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 22px;
+  background-color: transparent !important;
+}
+
+.monograph-prose .code-block code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 22px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Standalone Figure & Captions */
+.monograph-prose .monograph-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  width: 100%;
+}
+
+.monograph-prose .figure-frame {
+  background-color: var(--figure-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  width: 100%;
+  line-height: 0;
+}
+
+.monograph-prose .figure-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.monograph-prose .figure-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  line-height: 16px;
+}
+
+.monograph-prose .figure-caption-meta {
+  text-transform: uppercase;
+}
+
+/* Obsidian Callouts */
+.monograph-prose .callout {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monograph-prose .callout-note,
+.monograph-prose .callout-info {
+  border-left-color: var(--accent);
+}
+
+.monograph-prose .callout-tip {
+  border-left-color: var(--callout-tip);
+}
+
+.monograph-prose .callout-warning {
+  border-left-color: var(--callout-warning);
+}
+
+.monograph-prose .callout-danger {
+  border-left-color: var(--callout-danger);
+}
+
+.monograph-prose .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--heading);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 18px;
+}
+
+.monograph-prose .callout-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.monograph-prose .callout-tip .callout-dot {
+  background-color: var(--callout-tip);
+}
+
+.monograph-prose .callout-warning .callout-dot {
+  background-color: var(--callout-warning);
+}
+
+.monograph-prose .callout-danger .callout-dot {
+  background-color: var(--callout-danger);
+}
+
+.monograph-prose .callout-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.monograph-prose .callout-body p {
+  margin: 0;
+  color: var(--quote);
+  font-size: 15px;
+  line-height: 27px;
+}
+
+/* Tables */
+.monograph-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 24px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.monograph-prose thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px 8px 0;
+}
+
+.monograph-prose tbody td {
+  color: var(--body);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+}
+
+/* KaTeX Math */
+.monograph-prose .katex-display {
+  margin: 4px 0;
+  padding: 14px 16px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Footnotes */
+.monograph-prose .footnotes {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--secondary);
+}
+
+.monograph-prose .footnotes p {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--secondary);
+}

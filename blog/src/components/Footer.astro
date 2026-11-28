@@ -1,0 +1,111 @@
+---
+import { siteConfig } from '../site.config';
+---
+
+<footer
+  class="flex w-full flex-wrap items-center justify-between gap-3 border-t pt-[22px]"
+  style="border-color: var(--border); font-family: var(--font-mono);"
+>
+  <div
+    class="text-[11px] leading-[16px] tracking-[0.04em]"
+    style="color: var(--muted);"
+  >
+    © {siteConfig.copyrightYear} {siteConfig.title}
+  </div>
+
+  <div class="flex items-center gap-[16px]">
+    {
+      siteConfig.social.github && (
+        <a
+          href={siteConfig.social.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11px] leading-[16px] tracking-[0.04em] no-underline transition-colors hover:opacity-75"
+          style="color: var(--secondary);"
+        >
+          GITHUB
+        </a>
+      )
+    }
+    {
+      siteConfig.social.x && (
+        <a
+          href={siteConfig.social.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11px] leading-[16px] tracking-[0.04em] no-underline transition-colors hover:opacity-75"
+          style="color: var(--secondary);"
+        >
+          X
+        </a>
+      )
+    }
+    <a
+      href="/rss.xml"
+      class="text-[11px] leading-[16px] tracking-[0.04em] no-underline transition-colors hover:opacity-75"
+      style="color: var(--secondary);"
+    >
+      RSS
+    </a>
+    <span
+      class="text-[11px] leading-[16px]"
+      style="color: var(--divider);"
+      aria-hidden="true"
+    >
+      /
+    </span>
+    <button
+      id="monograph-theme-toggle"
+      type="button"
+      class="cursor-pointer border-0 bg-transparent p-0 text-[11px] leading-[16px] tracking-[0.04em] transition-colors hover:opacity-80"
+      style="color: var(--muted); font-family: var(--font-mono);"
+      aria-label="切换主题模式"
+      title="点击切换主题：AUTO / LIGHT / DARK"
+    >
+      AUTO
+    </button>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    var STORAGE_KEY = 'monograph-theme';
+    var ORDER = ['auto', 'light', 'dark'];
+    var LABELS = { auto: 'AUTO', light: 'LIGHT', dark: 'DARK' };
+    var btn = document.getElementById('monograph-theme-toggle');
+    if (!btn) return;
+
+    function getPref() {
+      try {
+        var val = localStorage.getItem(STORAGE_KEY);
+        if (val === 'light' || val === 'dark') return val;
+      } catch (e) {}
+      return 'auto';
+    }
+
+    function applyPref(pref) {
+      if (pref === 'light' || pref === 'dark') {
+        document.documentElement.setAttribute('data-theme', pref);
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      btn.textContent = LABELS[pref] || 'AUTO';
+      try {
+        if (pref === 'auto') {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, pref);
+        }
+      } catch (e) {}
+      window.dispatchEvent(new CustomEvent('monograph-theme-change', { detail: { theme: pref } }));
+    }
+
+    btn.textContent = LABELS[getPref()] || 'AUTO';
+
+    btn.addEventListener('click', function () {
+      var current = getPref();
+      var next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
+      applyPref(next);
+    });
+  })();
+</script>

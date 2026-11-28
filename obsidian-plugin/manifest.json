@@ -1,0 +1,9 @@
+{
+  "id": "monograph-publisher",
+  "name": "Monograph Publisher",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Publish Obsidian notes and local images directly to a Monograph Astro blog via GitHub Git Data API in a single atomic commit.",
+  "author": "Monograph",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,18 @@
+{
+  "name": "monograph",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monograph — Swiss editorial Astro static blog & Obsidian GitHub publisher plugin",
+  "scripts": {
+    "dev": "pnpm --filter blog dev",
+    "build": "pnpm build:blog && pnpm build:plugin",
+    "build:blog": "pnpm --filter blog build",
+    "build:plugin": "pnpm --filter monograph-publisher build",
+    "typecheck": "pnpm --filter blog check && pnpm --filter monograph-publisher typecheck",
+    "test": "pnpm --filter monograph-publisher test"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

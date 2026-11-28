@@ -1,0 +1,133 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Giscus from '../../components/Giscus.astro';
+import { getPublishedPosts, type EnrichedPost } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: EnrichedPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post.entry);
+const { title, description, tags } = post.entry.data;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  activeNav="none"
+  layoutGap="article"
+>
+  <article class="flex w-full flex-col gap-[48px]">
+    <header
+      class="flex w-full flex-col gap-[16px] border-b pb-[28px]"
+      style="border-color: var(--border);"
+    >
+      <div
+        class="flex flex-wrap items-center gap-[12px]"
+        style="font-family: var(--font-mono);"
+      >
+        <span
+          class="inline-flex items-center gap-[6px] rounded-[3px] px-[8px] py-[2px]"
+          style="background-color: var(--pill-bg);"
+        >
+          <span
+            class="inline-block h-[6px] w-[6px] shrink-0 rounded-full"
+            style="background-color: var(--accent);"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="text-[12px] font-medium leading-[18px] tracking-[0.04em]"
+            style="color: var(--accent-text);"
+          >
+            {post.catalogLabel}
+          </span>
+        </span>
+
+        <span
+          class="text-[12px] leading-[18px] tracking-[0.04em]"
+          style="color: var(--divider);"
+          aria-hidden="true"
+        >
+          /
+        </span>
+
+        <time
+          datetime={post.formattedDate}
+          class="text-[12px] leading-[18px] tracking-[0.04em]"
+          style="color: var(--secondary);"
+        >
+          {post.formattedDate}
+        </time>
+
+        {
+          tags.length > 0 && (
+            <>
+              <span
+                class="text-[12px] leading-[18px] tracking-[0.04em]"
+                style="color: var(--divider);"
+                aria-hidden="true"
+              >
+                /
+              </span>
+              <span
+                class="text-[12px] leading-[18px] tracking-[0.04em]"
+                style="color: var(--secondary);"
+              >
+                {tags.join(' · ')}
+              </span>
+            </>
+          )
+        }
+
+        <span
+          class="text-[12px] leading-[18px] tracking-[0.04em]"
+          style="color: var(--divider);"
+          aria-hidden="true"
+        >
+          /
+        </span>
+
+        <span
+          class="text-[12px] leading-[18px] tracking-[0.04em]"
+          style="color: var(--secondary);"
+        >
+          {post.readingMinutes} MIN READ
+        </span>
+      </div>
+
+      <h1
+        class="m-0 text-[28px] font-bold leading-[38px] tracking-[-0.015em] sm:text-[34px] sm:leading-[46px]"
+        style="color: var(--heading); font-family: var(--font-serif);"
+      >
+        {title}
+      </h1>
+
+      {
+        description && (
+          <p
+            class="m-0 text-[15px] leading-[26px]"
+            style="color: var(--secondary); font-family: var(--font-sans);"
+          >
+            {description}
+          </p>
+        )
+      }
+    </header>
+
+    <div class="monograph-prose">
+      <Content />
+    </div>
+  </article>
+
+  <Giscus />
+</BaseLayout>
