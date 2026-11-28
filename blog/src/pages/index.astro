@@ -11,26 +11,35 @@ const posts = await getPublishedPosts();
     aria-label="文章目录"
   >
     {
-      posts.map((post) => (
-        <a
-          href={`/posts/${post.slug}`}
-          class="index-row flex w-full flex-col items-baseline gap-0.5 no-underline sm:flex-row sm:gap-[18px]"
+      posts.length > 0 ? (
+        posts.map((post) => (
+          <a
+            href={`/posts/${post.slug}`}
+            class="index-row flex w-full flex-col items-baseline gap-0.5 no-underline sm:flex-row sm:gap-[18px]"
+          >
+            <time
+              datetime={post.formattedDate}
+              class="w-[96px] shrink-0 text-[14px] leading-[28px]"
+              style="color: var(--muted); font-family: var(--font-mono);"
+            >
+              {post.formattedDate}
+            </time>
+            <span
+              class="index-row-title min-w-0 flex-1 text-[18px] leading-[28px]"
+              style="font-family: var(--font-serif);"
+            >
+              {post.entry.data.title}
+            </span>
+          </a>
+        ))
+      ) : (
+        <p
+          class="m-0 py-[24px] text-center text-[14px] leading-[24px] tracking-[0.04em]"
+          style="color: var(--muted); font-family: var(--font-mono);"
         >
-          <time
-            datetime={post.formattedDate}
-            class="w-[96px] shrink-0 text-[14px] leading-[28px]"
-            style="color: var(--muted); font-family: var(--font-mono);"
-          >
-            {post.formattedDate}
-          </time>
-          <span
-            class="index-row-title min-w-0 flex-1 text-[18px] leading-[28px]"
-            style="font-family: var(--font-serif);"
-          >
-            {post.entry.data.title}
-          </span>
-        </a>
-      ))
+          暂无文章。
+        </p>
+      )
     }
   </section>
 </BaseLayout>

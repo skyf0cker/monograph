@@ -9,6 +9,7 @@
   --bg: #F7F7F5;
   --surface: #EFEFEB;
   --figure-bg: #EAEAE4;
+  --avatar-mat: #EFEFEB;
   --border: #E2E2DC;
   --divider: #CECEC5;
   --heading: #141413;
@@ -38,6 +39,7 @@
     --bg: #1C1D1F;
     --surface: #242629;
     --figure-bg: #242629;
+    --avatar-mat: #D2D8DA;
     --border: #303237;
     --divider: #454850;
     --heading: #ECECE8;
@@ -63,6 +65,7 @@
   --bg: #1C1D1F;
   --surface: #242629;
   --figure-bg: #242629;
+  --avatar-mat: #D2D8DA;
   --border: #303237;
   --divider: #454850;
   --heading: #ECECE8;
@@ -529,4 +532,37 @@ button:focus-visible {
   font-size: 14px;
   line-height: 24px;
   color: var(--secondary);
+}
+
+/* ==========================================================================
+   About Page — Swiss Ex-Libris Pixel Portrait Frame
+   ========================================================================== */
+
+.about-avatar-frame {
+  padding: 4px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 3px;
+  line-height: 0;
+}
+
+.about-avatar-mat {
+  width: 92px;
+  height: 92px;
+  background-color: var(--avatar-mat);
+  border-radius: 1px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-avatar-img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
 }

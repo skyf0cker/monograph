@@ -44,6 +44,11 @@ const gapClass = layoutGap === 'index' ? 'gap-[52px]' : 'gap-[48px]';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl.href} />
     <meta name="twitter:card" content="summary" />
+    {
+      siteConfig.social.xHandle && (
+        <meta name="twitter:creator" content={siteConfig.social.xHandle} />
+      )
+    }
 
     <!-- Anti-FOUC theme initializer -->
     <script is:inline>

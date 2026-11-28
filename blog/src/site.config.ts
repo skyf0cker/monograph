@@ -22,6 +22,7 @@ export interface SiteConfig {
   social: {
     github?: string;
     x?: string;
+    xHandle?: string;
   };
   giscus: GiscusConfig;
 }
@@ -29,14 +30,15 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   title: 'MONOGRAPH',
   subtitle: '笔记',
-  description: '克制的纸白、清晰的标尺与冰川蓝——关于设计、写作与工程的个人笔记。',
+  description: 'vop 的个人笔记——关于 Agent 系统、平台工程、工具折腾与杂文。',
   url: 'https://thought.vophan.day',
-  author: 'MONOGRAPH',
+  author: 'vop',
   locale: 'zh-CN',
   copyrightYear: 2026,
   social: {
-    github: 'https://github.com',
-    x: 'https://x.com',
+    github: 'https://github.com/skyf0cker',
+    x: 'https://x.com/vophanlee',
+    xHandle: '@vophanlee',
   },
   giscus: {
     repo: '',

@@ -1,57 +1,87 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig } from '../site.config';
 ---
 
 <BaseLayout
-  title="About"
-  description={`关于 ${siteConfig.title} —— 写作、排版与工具。`}
+  title="关于我"
+  description="我是 vop，一名后端工程师。关注 Agent 系统、平台工程、工具折腾与杂文。"
   activeNav="about"
   layoutGap="article"
 >
-  <article class="flex w-full flex-col gap-[40px]">
+  <article class="flex w-full flex-col gap-[48px]">
     <header
-      class="flex w-full flex-col gap-[14px] border-b pb-[24px]"
+      class="flex w-full flex-col-reverse items-start justify-between gap-[24px] border-b pb-[28px] sm:flex-row sm:items-end"
       style="border-color: var(--border);"
     >
-      <div
-        class="text-[12px] font-medium leading-[18px] tracking-[0.06em]"
-        style="color: var(--accent-text); font-family: var(--font-mono);"
-      >
-        COLOPHON / 关于
+      <div class="flex min-w-0 flex-1 flex-col gap-[16px]">
+        <div
+          class="inline-flex w-fit items-center gap-[6px] rounded-[3px] px-[8px] py-[2px]"
+          style="background-color: var(--pill-bg); font-family: var(--font-mono);"
+        >
+          <span
+            class="inline-block h-[6px] w-[6px] shrink-0 rounded-full"
+            style="background-color: var(--accent);"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="text-[12px] font-medium leading-[18px] tracking-[0.04em]"
+            style="color: var(--accent-text);"
+          >
+            ABOUT · VOP
+          </span>
+        </div>
+
+        <h1
+          class="m-0 text-[28px] font-bold leading-[38px] tracking-[-0.015em] sm:text-[34px] sm:leading-[46px]"
+          style="color: var(--heading); font-family: var(--font-serif);"
+        >
+          关于我
+        </h1>
+
+        <p
+          class="m-0 text-[15px] leading-[26px]"
+          style="color: var(--secondary); font-family: var(--font-sans);"
+        >
+          我是 vop，一名后端工程师。
+        </p>
       </div>
-      <h1
-        class="m-0 text-[28px] font-bold leading-[38px] tracking-[-0.015em] sm:text-[32px] sm:leading-[44px]"
-        style="color: var(--heading); font-family: var(--font-serif);"
-      >
-        关于 Monograph
-      </h1>
-      <p
-        class="m-0 text-[15px] leading-[26px]"
-        style="color: var(--secondary); font-family: var(--font-sans);"
-      >
-        一本安静的在线个人专论集：用来记录设计判断、技术笔记与慢速写作。
-      </p>
+
+      <figure class="about-avatar-frame m-0 shrink-0" aria-label="vop 像素肖像">
+        <div class="about-avatar-mat">
+          <img
+            src="/images/avatar.gif"
+            alt="vop pixel portrait"
+            width="92"
+            height="92"
+            class="about-avatar-img"
+            decoding="async"
+          />
+        </div>
+      </figure>
     </header>
 
     <div class="monograph-prose">
+      <h2>职业经历</h2>
       <p>
-        Monograph 取自「专论」之意。相比不断滚动的信息流，这里更像一座小而克制的印刷画册陈列室：单栏 640px 读物行宽、1px 细标尺、瑞士纸白与石墨炭灰，以及只在需要标记焦点时出现的一抹冰川蓝。
+        之前在美团做 DevOps 相关的平台业务，现在在字节跳动做通用 Agent 相关的业务。
+      </p>
+      <p>
+        从平台工程到 Agent 系统，关注点其实一直没变：怎么把复杂的系统做得稳定、可扩展，并且让用它的人省心。最近的工作重心在通用 Agent 的产品与系统实现上，包括工具调用、工作流编排和生产环境里的稳定性问题。在 GitHub 上也会参与一些开源项目的讨论。
       </p>
 
-      <h2>写作与发布工作流</h2>
+      <h2>个人喜好</h2>
       <p>
-        所有文字在本地 Obsidian 中以纯文本 Markdown 书写，通过配套的 Monograph Publisher 插件，经由 GitHub Git Data API 单次原子提交推送至仓库，并由 Cloudflare Pages 自动构建为纯静态页面。没有数据库，没有追踪脚本，也尽量不引入十年后无法阅读的专有格式。
+        对工具和系统有种近乎偏执的兴趣：编辑器、终端、窗口管理、笔记系统、代理、自托管服务……都喜欢亲手折腾一遍。以前觉得这大概是拖延症，后来想通了：一个人反复选择的工具，就是他反复表达的同一个想法。风格不是装饰，是你做选择时藏不住的那部分一致性。
       </p>
-
-      <h2>字体与色彩</h2>
       <p>
-        中文正文采用思源宋体（Noto Serif SC）保持纸面阅读的呼吸感；导航与小节标题选用 Inter 与苹方建立清晰的层级；日期、编目编号与代码片段全部交由 JetBrains Mono 负责对齐。
+        关注的方向主要是 AI（尤其是 Agent 系统）、Web3、机器人、半导体和创业公司。也读科幻，偏爱特德·姜那种把一个想法推到极致的写法。线下在坚持力量训练。
       </p>
-
-      <blockquote>
-        <p>秩序不是为了冰冷，而是为了让真正值得被阅读的内容，自己安静地浮现出来。</p>
-      </blockquote>
+      <p>这个博客主要写三类东西：</p>
+      <ul>
+        <li>技术：Agent 系统、平台工程，以及各种新工具的上手实测</li>
+        <li>折腾记录：自托管服务、硬件小玩意、效率工具链</li>
+        <li>杂文：读书笔记，和偶尔想通了的一些小事</li>
+      </ul>
     </div>
   </article>
 </BaseLayout>
