@@ -99,10 +99,10 @@ export class MonographSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName('Site URL')
-      .setDesc('Optional live blog URL (e.g. https://monograph.pages.dev) shown after publishing.')
+      .setDesc('Optional live blog URL (e.g. https://thought.vophan.day) shown after publishing.')
       .addText((text) =>
         text
-          .setPlaceholder('https://monograph.pages.dev')
+          .setPlaceholder('https://thought.vophan.day')
           .setValue(this.plugin.settings.siteUrl)
           .onChange(async (value) => {
             this.plugin.settings.siteUrl = value.trim().replace(/\/+$/, '');

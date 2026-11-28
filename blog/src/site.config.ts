@@ -30,7 +30,7 @@ export const siteConfig: SiteConfig = {
   title: 'MONOGRAPH',
   subtitle: '笔记',
   description: '克制的纸白、清晰的标尺与冰川蓝——关于设计、写作与工程的个人笔记。',
-  url: 'https://monograph.pages.dev',
+  url: 'https://thought.vophan.day',
   author: 'MONOGRAPH',
   locale: 'zh-CN',
   copyrightYear: 2026,

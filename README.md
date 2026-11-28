@@ -117,7 +117,7 @@ pnpm build:plugin
    - **GitHub Personal Access Token**：上一步生成的 Token
    - **Posts Directory**：默认 `blog/src/content/posts`
    - **Images Directory**：默认 `blog/public/images`
-   - **Site URL**：线上站点地址（如 `https://monograph.pages.dev`，发布成功后用于提示直达链接）
+   - **Site URL**：线上站点地址（如 `https://thought.vophan.day`，发布成功后用于提示直达链接）
    - **Auto-update Frontmatter**：开启后，发布成功自动回写 `slug`、`published: true`、`publishedAt` 到当前笔记，方便后续幂等更新。
 3. 点击 **Test connection** 验证仓库读取与推送权限。
 
