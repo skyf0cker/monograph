@@ -13,17 +13,6 @@
   font-display: swap;
 }
 
-/* Prose Latin & digits mixed with Noto Serif SC (reuses cached Paper Mono WOFF2) */
-@font-face {
-  font-family: "Paper Mono Prose";
-  src: url("/fonts/PaperMono-Variable.woff2") format("woff2");
-  font-weight: 100 800;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0030-0039, U+0041-005A, U+0061-007A, U+00C0-024F;
-  size-adjust: 90%;
-}
-
 /* ==========================================================================
    Monograph Design Tokens — Swiss Editorial Light & Graphite Dark
    ========================================================================== */
@@ -50,7 +39,7 @@
   --callout-warning: #B5812B;
   --callout-danger: #B8524A;
 
-  --font-serif: "Paper Mono Prose", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
   --font-mono: "Paper Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -117,6 +106,7 @@ html {
   background-color: var(--bg);
   color: var(--body);
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
   text-autospace: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -210,6 +200,10 @@ button:focus-visible {
 .monograph-prose strong {
   color: var(--heading);
   font-weight: 700;
+}
+
+.monograph-prose em {
+  font-style: italic;
 }
 
 /* H2 with automatic glacial-blue monospace section counter (01, 02, ...) */
